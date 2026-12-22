@@ -238,19 +238,22 @@ dialog .cats button:hover{background:#fbeef0}
 .snknote{font-size:14px;color:#5f6368;margin:16px 0 0}
 @media(max-width:700px){.promos,.promos figure.wide{grid-template-columns:minmax(0,1fr)}.starcard.noimg .txt{grid-template-columns:minmax(0,1fr)}.starcard.noimg .price{grid-column:1;grid-row:auto}.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* sin tema navideño (desde el 4 de enero) */
-.regular .xmas,.regular #navBtn,.regular .top::before{display:none!important}
+.regular #navBtn,.regular .top::before{display:none!important}
 .regular{--gold:light-dark(#e6e7e9,#323438);--xg:#8c0a24}
 .regular .top::after{border-top:0;height:28px;background:var(--bg);border-radius:28px 28px 0 0}
 .regular .week thead{background:var(--red)}
 .regular footer{background:var(--red2);border:0}
+/* video de Año Nuevo: se ve completo, sin recortar el texto */
+.xmas{background:#000;max-height:82vh;min-height:0}.xmas video{object-fit:contain}.xmas::after{display:none}
+.xmas .snd{top:auto;bottom:max(1.5vw,8px);right:max(1.5vw,8px)}
+@media(max-width:700px){.xmas .snd{padding:9px;min-width:40px;min-height:40px}.xmas .snd span{display:none}}
 </style>
 </head>
 <body>
 
-<section class="xmas" aria-label="Feliz Navidad">
- <video id="xmasVid" src="navidad.mp4" poster="navidad.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
- <div class="msg"><h2>¡Feliz Navidad!</h2></div>
- <button type="button" class="snd" id="sndBtn" aria-pressed="false">🔊 Activar sonido</button>
+<section class="xmas" aria-label="CocinArte les desea un año bonito y de muchas alegrías. Feliz Año Nuevo 2027">
+ <video id="xmasVid" src="ano-nuevo-2027.mp4" poster="ano-nuevo-2027.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+ <button type="button" class="snd" id="sndBtn" aria-pressed="false" aria-label="Activar sonido">🔊<span> Activar sonido</span></button>
 </section>
 <header class="top band">
  <div class="wrap">
@@ -408,10 +411,9 @@ d.addEventListener("click",e=>{if(e.target===d)d.close()});}
 
 
 (()=>{const v=document.getElementById("xmasVid"),b=document.getElementById("sndBtn");
-if(document.documentElement.classList.contains("regular")){document.querySelector(".xmas").remove();return}
 const p=()=>{const r=v.play();if(r&&r.catch)r.catch(()=>{})};p();
 b.addEventListener("click",()=>{v.muted=!v.muted;if(!v.muted){v.volume=1;p()}
-b.textContent=v.muted?"🔊 Activar sonido":"🔇 Silenciar";b.setAttribute("aria-pressed",!v.muted)})})();
+b.innerHTML=v.muted?"🔊<span> Activar sonido</span>":"🔇<span> Silenciar</span>";b.setAttribute("aria-label",v.muted?"Activar sonido":"Silenciar");b.setAttribute("aria-pressed",!v.muted)})})();
 </script>
 </body>
 </html>
